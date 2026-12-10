@@ -41,10 +41,10 @@ def reset_apple(active_apple):
         draw_apple(active_apple, current_letter)
 
 # given a turtle, set that turtle to be shaped by the image file
-def draw_apple(active_apple, current_letter):
+def draw_apple(active_apple, letter):
   active_apple.shape(apple_image)
   active_apple.showturtle()
-  draw_letter(current_letter)
+  draw_letter(letter)
   wn.update()
 
 def drop_apple():
@@ -61,13 +61,13 @@ def drop_apple():
     # Reset the apple
     reset_apple(apple)
 
-def draw_letter(current_letter):
+def draw_letter(letter):
     drawer.color("white")
-    drawer.write(current_letter, font=("Arial", 74, "bold"))
+    drawer.write(letter, font=("Arial", 74, "bold"))
 
 
 #-----function calls-----
-draw_apple(apple)
+draw_apple(apple, current_letter)
 
 # Method for keybinding a
 wn.onkeypress(drop_apple, "a")
